@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Junior Engineer — English Missions</title>
+<style>
+  :root{
+    --bg:#0F1E2E;
+    --surface:#16283B;
+    --surface-alt:#1C3346;
+    --grid-line:rgba(140,200,255,0.07);
+    --lime:#C4F135;
+    --orange:#FF6B35;
+    --cyan:#4FD1E8;
+    --text:#EAF2F5;
+    --muted:#7C97AC;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/32px 32px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/32px 32px,
+      var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:40px 16px 60px;
+  }
+  .app{width:100%;max-width:520px;text-align:center;}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);
+    border:1px solid var(--surface-alt);
+    border-radius:20px;
+    padding:6px 14px;
+    margin-bottom:22px;
+  }
+  .badge b{color:var(--lime);}
+
+  h1{
+    font-size:28px;
+    margin:0 0 10px;
+    letter-spacing:-.01em;
+  }
+  h1 span{color:var(--orange);}
+
+  .sub{
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.55;
+    margin:0 0 34px;
+  }
+
+  .missions{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+    margin-bottom:38px;
+  }
+  .mission{
+    background:var(--surface);
+    border:1px solid var(--surface-alt);
+    color:var(--muted);
+    font-size:13px;
+    padding:8px 13px;
+    border-radius:10px;
+    display:flex;align-items:center;gap:6px;
+  }
+
+  .stage{
+    background:var(--surface);
+    border:1px solid var(--surface-alt);
+    border-radius:18px;
+    padding:38px 20px 30px;
+    position:relative;
+    overflow:hidden;
+    margin-bottom:22px;
+  }
+  .stage::before{
+    content:"";
+    position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+    width:220px;height:220px;
+    background:radial-gradient(circle, rgba(196,241,53,0.10), transparent 70%);
+  }
+  .stage-label{
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:18px;position:relative;
+  }
+  .widget-holder{
+    display:flex;justify-content:center;position:relative;
+    min-height:70px;
+  }
+  .fallback-note{
+    color:var(--muted);font-size:12.5px;margin-top:16px;position:relative;
+  }
+
+  .footer-note{
+    font-size:11.5px;color:var(--muted);line-height:1.6;
+  }
+  .footer-note b{color:var(--text);}
+
+  /* ElevenLabs widget accent colors, matched to the workshop theme */
+  elevenlabs-convai{
+    --avatar-orb-color-1:#C4F135;
+    --avatar-orb-color-2:#FF6B35;
+  }
+  .timer-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;
+    color:var(--lime);
+    border:1px solid var(--surface-alt);
+    background:var(--surface);
+    border-radius:20px;
+    padding:7px 16px;
+    margin-bottom:18px;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.03em;
+    opacity:0;
+    transform:translateY(-4px);
+    transition:opacity .35s ease, transform .35s ease;
+    pointer-events:none;
+  }
+  .timer-badge.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .timer-badge .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--lime);
+    animation:blink 1.4s ease-in-out infinite;
+  }
+  @keyframes blink{
+    0%,100%{opacity:1;}
+    50%{opacity:.3;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="badge">🛠️ <b>Junior Engineer</b> · English Missions</div>
+
+  <div class="timer-badge" id="timerBadge">
+    <span class="dot"></span>
+    <span id="timerText">0:00</span>
+  </div>
+
+  <h1>Talk to <span>Maciek</span></h1>
+  <p class="sub">
+    Tap the button below, allow the microphone, and start talking in English.
+    Maciek knows about Minecraft, Roblox, cars, chemistry, basketball, biking and board games.
+  </p>
+
+  <div class="missions">
+    <div class="mission">⛏️ Minecraft</div>
+    <div class="mission">🎮 Roblox</div>
+    <div class="mission">🏎️ Cars & engines</div>
+    <div class="mission">🧪 Chemistry</div>
+    <div class="mission">🏀 Basketball</div>
+    <div class="mission">🚲 Biking</div>
+    <div class="mission">🎲 Board games</div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-label">Mission Control</div>
+    <div class="widget-holder">
+      <!-- ↓↓↓ Replace YOUR_AGENT_ID_HERE with your real agent ID from the ElevenLabs dashboard ↓↓↓ -->
+      <elevenlabs-convai id="maxWidget" agent-id="agent_5501kwyswhqae7ssq2jp538n4bdg"></elevenlabs-convai>
+    </div>
+    <p class="fallback-note">If nothing appears above, check that your agent ID is set correctly and that the agent's Security settings allow this page (see notes below).</p>
+  </div>
+
+  <p class="footer-note">
+    Works best in <b>Chrome</b>, on a computer or phone, with microphone access allowed.<br>
+    A parent should stay nearby for the first few sessions.
+  </p>
+
+</div>
+
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+<script>
+  const timerBadge = document.getElementById('timerBadge');
+  const timerText = document.getElementById('timerText');
+  let seconds = 0;
+  let timerHandle = null;
+
+  function fmt(s){
+    const m = Math.floor(s/60);
+    const sec = s%60;
+    return `${m}:${sec.toString().padStart(2,'0')}`;
+  }
+
+  function attachWidgetListeners(){
+    const widget = document.getElementById('maxWidget');
+    if(!widget) return;
+
+    widget.addEventListener('conversationStarted', () => {
+      seconds = 0;
+      timerText.textContent = fmt(seconds);
+      timerBadge.classList.add('visible');
+      if(timerHandle) clearInterval(timerHandle);
+      timerHandle = setInterval(() => {
+        seconds++;
+        timerText.textContent = fmt(seconds);
+      }, 1000);
+    });
+
+    widget.addEventListener('conversationEnded', () => {
+      if(timerHandle){
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+      // keep the final time visible for a moment, then fade out
+      setTimeout(() => timerBadge.classList.remove('visible'), 4000);
+    });
+  }
+
+  // The widget custom element registers asynchronously, so wait a beat before attaching
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(attachWidgetListeners, 800);
+  });
+</script>
+</body>
+</html>
