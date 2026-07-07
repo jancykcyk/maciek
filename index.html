@@ -118,17 +118,12 @@
     margin-bottom:18px;
     font-variant-numeric:tabular-nums;
     letter-spacing:.03em;
-    opacity:0;
-    transform:translateY(-4px);
-    transition:opacity .35s ease, transform .35s ease;
-    pointer-events:none;
-  }
-  .timer-badge.visible{
-    opacity:1;
-    transform:translateY(0);
   }
   .timer-badge .dot{
     width:7px;height:7px;border-radius:50%;
+    background:var(--muted);
+  }
+  .timer-badge.active .dot{
     background:var(--lime);
     animation:blink 1.4s ease-in-out infinite;
   }
@@ -200,7 +195,7 @@
     widget.addEventListener('conversationStarted', () => {
       seconds = 0;
       timerText.textContent = fmt(seconds);
-      timerBadge.classList.add('visible');
+      timerBadge.classList.add('active');
       if(timerHandle) clearInterval(timerHandle);
       timerHandle = setInterval(() => {
         seconds++;
@@ -213,8 +208,7 @@
         clearInterval(timerHandle);
         timerHandle = null;
       }
-      // keep the final time visible for a moment, then fade out
-      setTimeout(() => timerBadge.classList.remove('visible'), 4000);
+      timerBadge.classList.remove('active');
     });
   }
 
